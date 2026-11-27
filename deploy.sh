@@ -5,6 +5,13 @@
 # project root, where wrangler picks it up from the working directory.
 set -euo pipefail
 cd "$(dirname "$0")"
+# The KHD brain also ships this site (from GitHub main, on kwnas). A copy that is behind
+# origin/main would silently undo its changes on production, so deploy only an up-to-date copy.
+git fetch -q origin main
+if [ "$(git rev-list --count HEAD..origin/main)" != 0 ]; then
+  echo "deploy.sh: this copy is behind origin/main (the brain may have shipped). Run: git pull --rebase" >&2
+  exit 1
+fi
 rm -rf dist
 rsync -a --exclude '.*' --exclude dist/ --exclude functions/ --exclude node_modules/ \
   --exclude README.md --exclude deploy.sh ./ dist/
