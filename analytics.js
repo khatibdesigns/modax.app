@@ -181,7 +181,7 @@
     }
 
     var wa = t.closest('a[href*="wa.me"]');
-    if (wa) { window.modaxTrack('whatsapp_click', { transport_type: 'beacon', link_url: wa.href }); return; }
+    if (wa) { window.modaxTrack('whatsapp_click', { transport_type: 'beacon', link_url: wa.href, page_lang: locale }); return; }
 
     var mail = t.closest('a[href^="mailto:"]');
     if (mail) { window.modaxTrack('email_click', { transport_type: 'beacon' }); return; }
